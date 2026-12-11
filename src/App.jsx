@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Accueil from "./pages/Accueil";
+import Accueil from "./pages/Acceuil";
 import Bibliotheque from "./pages/Bibliotheque";
 
 export default function App() {
