@@ -5,7 +5,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
-    { label: "Accueil", href: "/accueil" },
+    { label: "Accueil", href: "/" },
     { label: "Bibliothèque", href: "/bibliotheque" },
     { label: "Tarifs", href: "/tarifs" },
     { label: "Devis", href: "/devis" },
