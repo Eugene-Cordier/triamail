@@ -1,9 +1,9 @@
 
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Benefits from "./components/Benefits";
-import Discovery from "./components/Discovery";
+import Header from "@components/Header";
+import Footer from "@components/Footer";
+import Hero from "@components/Hero";
+import Benefits from "@components/Benefits";
+import Discovery from "@components/Discovery";
 
 export default function Acceuil() {
   return (
