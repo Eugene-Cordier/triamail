@@ -1,35 +1,26 @@
 
-import { useMemo, useState } from "react";
 import Header from "@components/Header";
 import Footer from "@components/Footer";
 import TemplateCard from "@components/Bibliotheque/TemplateCard";
 import TemplateFilters from "@components/Bibliotheque/TemplateFilters";
-import { templates, categories } from "@data/templates";
+import useTemplates from "@hooks/useTemplates";
 
 function Bibliotheque() {
-  const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState("Tous");
-
-  const filteredTemplates = useMemo(() => {
-    return templates.filter((template) => {
-      const matchesCategory =
-        activeCategory === "Tous" ||
-        template.category === activeCategory;
-
-      const matchesSearch =
-        template.name.toLowerCase().includes(search.toLowerCase()) ||
-        template.description.toLowerCase().includes(search.toLowerCase());
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [search, activeCategory]);
+  const {
+    search,
+    setSearch,
+    activeCategory,
+    setActiveCategory,
+    filteredTemplates,
+    categories,
+    resetFilters,
+  } = useTemplates();
 
   return (
     <div className="min-h-screen bg-slate-50">
       <Header />
 
       <main>
-        {/* Introduction */}
         <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-blue-50 px-5 py-16 sm:py-20 lg:py-24">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-violet-200/30 blur-3xl" />
 
