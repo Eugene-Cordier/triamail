@@ -1,20 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Hero from "./components/Hero";
-import Benefits from "./components/Benefits";
-import Discovery from "./components/Discovery";
+import Accueil from "./pages/Accueil";
+import Bibliotheque from "./pages/Bibliotheque";
 
 export default function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Benefits />
-        <Discovery />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Accueil />} />
+        <Route path="/bibliotheque" element={<Bibliotheque />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
