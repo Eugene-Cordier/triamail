@@ -1,0 +1,65 @@
+
+export const templates = [
+  {
+    id: 1,
+    name: "Anti-newsletters",
+    description: "Sépare les newsletters et les communications promotionnelles de vos messages importants.",
+    category: "Productivité",
+    profile: "Particulier",
+    provider: "Tous",
+    popularity: 95,
+  },
+  {
+    id: 2,
+    name: "Priorité professionnelle",
+    description: "Mettez en évidence les messages liés à vos clients, collègues et projets.",
+    category: "Professionnel",
+    profile: "Entreprise",
+    provider: "Tous",
+    popularity: 90,
+  },
+  {
+    id: 3,
+    name: "Gestion administrative",
+    description: "Regroupez les factures, documents et échanges administratifs.",
+    category: "Administration",
+    profile: "Entreprise",
+    provider: "Tous",
+    popularity: 85,
+  },
+  {
+    id: 4,
+    name: "Boîte personnelle",
+    description: "Distinguez facilement les messages personnels des notifications automatiques.",
+    category: "Productivité",
+    profile: "Particulier",
+    provider: "Tous",
+    popularity: 80,
+  },
+  {
+    id: 5,
+    name: "Suivi des clients",
+    description: "Identifiez rapidement les échanges liés à vos clients et prospects.",
+    category: "Professionnel",
+    profile: "Entreprise",
+    provider: "Tous",
+    popularity: 78,
+  },
+  {
+    id: 6,
+    name: "Notifications automatiques",
+    description: "Regroupez les confirmations, alertes et notifications générées automatiquement.",
+    category: "Organisation",
+    profile: "Tous",
+    provider: "Tous",
+    popularity: 72,
+  },
+];
+
+export const categories = [
+  "Tous",
+  "Productivité",
+  "Professionnel",
+  "Administration",
+  "Organisation",
+];
