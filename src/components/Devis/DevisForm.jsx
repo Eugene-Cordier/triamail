@@ -1,8 +1,8 @@
 
 import useDevisForm from "@hooks/useDevisForm";
 
-import DevisInput from "@components/devis/DevisInput";
-import DevisTextarea from "@components/devis/DevisTextarea";
+import DevisInput from "@components/Devis/DevisInput";
+import DevisTextarea from "@components/Devis/DevisTextarea";
 
 import {
   devisTextFields,

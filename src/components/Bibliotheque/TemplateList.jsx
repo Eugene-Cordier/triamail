@@ -1,5 +1,5 @@
 
-import TemplateCard from "@components/bibliotheque/TemplateCard";
+import TemplateCard from "@components/Bibliotheque/TemplateCard";
 
 function TemplateList({ templates, onReset }) {
   if (templates.length === 0) {
