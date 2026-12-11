@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Accueil from "./pages/Acceuil";
 import Bibliotheque from "./pages/Bibliotheque";
+import Tarifs from "./pages/Tarifs";
 
 export default function App() {
   return (
@@ -9,6 +10,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Accueil />} />
         <Route path="/bibliotheque" element={<Bibliotheque />} />
+        <Route path="/tarifs" element={<Tarifs />} />
       </Routes>
     </BrowserRouter>
   );

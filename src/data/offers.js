@@ -1,0 +1,63 @@
+
+export const offers = [
+  {
+    id: "essai",
+    name: "Essai",
+    price: "0 €",
+    period: "pendant 14 jours",
+    description: "Découvrez les possibilités de Triamail gratuitement.",
+    features: [
+      "Accès découverte",
+      "Découverte des modèles de tri",
+      "Sans engagement",
+    ],
+    button: "Commencer gratuitement",
+    link: "/devis",
+    highlighted: false,
+  },
+  {
+    id: "perso",
+    name: "Perso",
+    price: "4,90 €",
+    period: "/ mois",
+    description: "Pour organiser efficacement votre boîte personnelle.",
+    features: [
+      "Organisation personnelle",
+      "Modèles de tri",
+      "Suivi de votre utilisation",
+    ],
+    button: "Choisir Perso",
+    link: "/devis",
+    highlighted: false,
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "12 €",
+    period: "/ utilisateur / mois",
+    description: "Pour les professionnels qui souhaitent gagner du temps.",
+    features: [
+      "Fonctionnalités professionnelles",
+      "Organisation par catégories",
+      "Utilisation en équipe",
+    ],
+    button: "Choisir Pro",
+    link: "/devis",
+    highlighted: true,
+  },
+  {
+    id: "entreprise",
+    name: "Entreprise",
+    price: "Sur devis",
+    period: "",
+    description: "Une solution adaptée aux besoins de votre organisation.",
+    features: [
+      "Offre personnalisée",
+      "Accompagnement dédié",
+      "Tarification adaptée à votre équipe",
+    ],
+    button: "Demander un devis",
+    link: "/devis",
+    highlighted: false,
+  },
+];
