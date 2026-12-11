@@ -8,7 +8,7 @@ export default function Header() {
     { label: "Accueil", href: "/accueil" },
     { label: "Bibliothèque", href: "/bibliotheque" },
     { label: "Tarifs", href: "/tarifs" },
-    { label: "Contact", href: "/contact" },
+    { label: "Devis", href: "/devis" },
   ];
 
   return (
