@@ -1,7 +1,7 @@
 
 import Header from "@components/Header";
 import Footer from "@components/Footer";
-import PricingCard from "@components/tarifs/PricingCard";
+import PricingCard from "@components/Tarifs/PricingCard";
 import { offers } from "@data/offers";
 
 function Tarifs() {
