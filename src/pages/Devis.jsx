@@ -1,8 +1,8 @@
 
 import Header from "@components/Header";
 import Footer from "@components/Footer";
-import DevisInfo from "@components/devis/DevisInfo";
-import DevisForm from "@components/devis/DevisForm";
+import DevisInfo from "@components/Devis/DevisInfo";
+import DevisForm from "@components/Devis/DevisForm";
 
 function Devis() {
   return (
@@ -10,7 +10,6 @@ function Devis() {
       <Header />
 
       <main>
-        {/* Introduction */}
         <section className="bg-gradient-to-br from-violet-50 via-white to-blue-50 px-5 py-14 sm:py-16">
           <div className="mx-auto max-w-4xl text-center">
             <span className="inline-flex rounded-full border border-violet-200 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-violet-700">
@@ -31,7 +30,6 @@ function Devis() {
           </div>
         </section>
 
-        {/* Contenu principal */}
         <section className="px-5 py-14 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="lg:sticky lg:top-28">
