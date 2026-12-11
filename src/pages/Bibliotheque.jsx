@@ -1,10 +1,10 @@
 
 import { useMemo, useState } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import TemplateCard from "../components/templates/TemplateCard";
-import TemplateFilters from "../components/templates/TemplateFilters";
-import { templates, categories } from "../data/templates";
+import Header from "@components/Header";
+import Footer from "@components/Footer";
+import TemplateCard from "@components/Bibliotheque/TemplateCard";
+import TemplateFilters from "@components/Bibliotheque/TemplateFilters";
+import { templates, categories } from "@data/templates";
 
 function Bibliotheque() {
   const [search, setSearch] = useState("");
