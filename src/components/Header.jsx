@@ -5,10 +5,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = [
-    { label: "Accueil", href: "#accueil" },
-    { label: "Bibliothèque", href: "#modeles" },
-    { label: "Tarifs", href: "#tarifs" },
-    { label: "Contact", href: "#contact" },
+    { label: "Accueil", href: "/accueil" },
+    { label: "Bibliothèque", href: "/bibliotheque" },
+    { label: "Tarifs", href: "/tarifs" },
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
