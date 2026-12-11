@@ -1,24 +1,9 @@
 
 import { Link } from "react-router-dom";
 
+import { devisBenefits } from "@data/devisContent" ;
+
 function DevisInfo() {
-  const benefits = [
-    {
-      title: "Une offre adaptée",
-      description: "Une formule pensée selon la taille et les besoins de votre entreprise.",
-      icon: "01",
-    },
-    {
-      title: "Un accompagnement dédié",
-      description: "Échangez avec notre équipe pour définir votre projet.",
-      icon: "02",
-    },
-    {
-      title: "Une tarification personnalisée",
-      description: "Un devis adapté à votre organisation.",
-      icon: "03",
-    },
-  ];
 
   return (
     <div className="flex flex-col">
@@ -36,8 +21,8 @@ function DevisInfo() {
       </p>
 
       <div className="mt-9 space-y-6">
-        {benefits.map((benefit) => (
-          <div key={benefit.icon} className="flex gap-4">
+        {devisBenefits.map((benefit) => (
+          <div key={benefit.id} className="flex gap-4">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-sm font-bold text-violet-700">
               {benefit.icon}
             </div>

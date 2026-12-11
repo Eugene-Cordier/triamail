@@ -1,38 +1,23 @@
 
-import { useState } from "react";
+import useDevisForm from "@hooks/useDevisForm";
 
-const initialForm = {
-  company: "",
-  name: "",
-  email: "",
-  employees: "",
-  need: "",
-};
+import DevisInput from "@components/devis/DevisInput";
+import DevisTextarea from "@components/devis/DevisTextarea";
 
-const inputClass =
-  "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-100";
+import {
+  devisTextFields,
+  employeeOptions,
+} from "@data/devisFields";
 
 function DevisForm() {
-  const [form, setForm] = useState(initialForm);
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleChange(event) {
-    const { name, value } = event.target;
-
-    setForm((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-
-    setSubmitted(false);
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    // Démonstration uniquement : aucune donnée n'est envoyée.
-    setSubmitted(true);
-  }
+    const {
+    form,
+    errors,
+    submitted,
+    handleChange,
+    handleSubmit,
+    resetForm,
+  } = useDevisForm();
 
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-8">
@@ -47,89 +32,56 @@ function DevisForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div>
-          <label htmlFor="company" className="text-sm font-semibold text-slate-700">
-            Nom de l'entreprise *
-          </label>
-          <input
-            id="company"
-            name="company"
-            type="text"
-            required
-            value={form.company}
+        {devisTextFields.map((field) => (
+          <DevisInput
+            key={field.name}
+            {...field}
+            value={form[field.name]}
             onChange={handleChange}
-            placeholder="Ex. : Entreprise Dupont"
-            className={inputClass}
+            error={errors[field.name]}
           />
-        </div>
+        ))}
 
         <div>
-          <label htmlFor="name" className="text-sm font-semibold text-slate-700">
-            Votre nom *
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Prénom et nom"
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="email" className="text-sm font-semibold text-slate-700">
-            Adresse email professionnelle *
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={handleChange}
-            placeholder="vous@entreprise.fr"
-            className={inputClass}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="employees" className="text-sm font-semibold text-slate-700">
-            Taille de votre équipe *
-          </label>
-          <select
+            <label
+            htmlFor="employees"
+            className="text-sm font-semibold text-slate-700"
+            >
+                Taille de votre équipe *
+            </label>
+           <select
             id="employees"
             name="employees"
             required
             value={form.employees}
             onChange={handleChange}
-            className={inputClass}
-          >
-            <option value="">Sélectionnez une taille</option>
-            <option value="1 à 5 personnes">1 à 5 personnes</option>
-            <option value="6 à 10 personnes">6 à 10 personnes</option>
-            <option value="11 à 25 personnes">11 à 25 personnes</option>
-            <option value="26 à 50 personnes">26 à 50 personnes</option>
-            <option value="Plus de 50 personnes">Plus de 50 personnes</option>
-          </select>
+            aria-invalid={Boolean(errors.employees)}
+            aria-describedby={
+              errors.employees ? "employees-error" : undefined
+            }
+            className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-100 ${
+              errors.employees ? "border-red-400" : "border-slate-200"
+            }`}
+            >
+                <option value="">Sélectionnez une taille</option>
+                {employeeOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+           </select>
+           {errors.employees && (
+            <p id="employees-error" className="mt-1 text-xs text-red-600">
+              {errors.employees}
+            </p>
+          )}
         </div>
 
-        <div>
-          <label htmlFor="need" className="text-sm font-semibold text-slate-700">
-            Présentez-nous votre besoin
-          </label>
-          <textarea
-            id="need"
-            name="need"
-            rows="4"
-            value={form.need}
-            onChange={handleChange}
-            placeholder="Décrivez votre organisation et vos attentes..."
-            className={`${inputClass} resize-y`}
-          />
-        </div>
+        <DevisTextarea
+          value={form.need}
+          onChange={handleChange}
+          error={errors.need}
+        />
 
         <button
           type="submit"
@@ -144,15 +96,23 @@ function DevisForm() {
             role="status"
             className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800"
           >
-            Démonstration : les champs ont été validés, mais aucune demande
-            n'a été envoyée. Un service d'envoi devra être connecté pour
-            recevoir les demandes de devis.
+            Les champs ont été validés. Aucune demande n'a cependant été
+            envoyée : le service d'envoi n'est pas encore connecté.
+
+            <button
+              type="button"
+              onClick={resetForm}
+              className="mt-3 block font-semibold underline"
+            >
+              Réinitialiser le formulaire
+            </button>
           </div>
         )}
 
         <p className="text-center text-xs leading-5 text-slate-400">
           Les champs marqués d'un astérisque sont obligatoires.
         </p>
+
       </form>
     </div>
   );
